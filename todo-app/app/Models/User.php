@@ -46,4 +46,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function appSetting(){
+        return $this->hasOne(AppSetting::class);
+    }
+    
+    public function tasks(){
+        return $this->hasMany(Task::class);
+    }
 }

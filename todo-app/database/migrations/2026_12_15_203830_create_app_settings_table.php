@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('app_settings', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('notification_lead_minutes')->default(30);
+            $table->unsignedInteger('default_snooze-minutes')->default(10);
+            $table->time('eod_review_time')->default('18:00:00');
+            $table->string('theme_color')->default('#CFE0FC');
             $table->timestamps();
         });
     }

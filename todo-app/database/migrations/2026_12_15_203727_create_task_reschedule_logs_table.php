@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('task_reschedule_logs', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('task_id')->constrained()->cascadeOnDelete();
+            $table->timestamp('previous_due_at')->nullable();
+            $table->timestamp('new_due_at')->nullable();
+            $table->timestamp('changed_at')->useCurrent();
         });
     }
 
